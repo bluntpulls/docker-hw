@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Profile · AuthDemo{% endblock %}
+
+{% block content %}
+<section>
+  <h1>Profile</h1>
+  <dl class="meta">
+    <dt>Email</dt><dd>{{ user.email }}</dd>
+    <dt>Display name</dt><dd>{{ user.display_name|default:"—" }}</dd>
+    <dt>Role</dt><dd>{{ user.get_role_display }}</dd>
+    <dt>Staff</dt><dd>{{ user.is_staff }}</dd>
+  </dl>
+
+  <h2>Groups</h2>
+  {% if groups %}
+    <ul>{% for g in groups %}<li>{{ g }}</li>{% endfor %}</ul>
+  {% else %}
+    <p class="muted">No groups. Run <code>python manage.py setup_groups</code>.</p>
+  {% endif %}
+
+  <h2>Permissions</h2>
+  {% if permissions %}
+    <ul class="perm-list">{% for p in permissions %}<li><code>{{ p }}</code></li>{% endfor %}</ul>
+  {% else %}
+    <p class="muted">No permissions assigned.</p>
+  {% endif %}
+</section>
+{% endblock %}

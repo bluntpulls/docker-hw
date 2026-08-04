@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}403 · Access denied{% endblock %}
+
+{% block content %}
+<section>
+  <h1>403 — немає доступу</h1>
+  <p class="muted">
+    Ця сторінка доступна лише користувачам з permission
+    <code>accounts.can_moderate_content</code> (група <strong>Moderators</strong>).
+  </p>
+  <p>
+    У профілі можна перевірити свої groups/permissions.
+    Щоб отримати доступ: у admin змініть <code>role</code> на
+    <strong>Moderator</strong> або додайте групу Moderators.
+  </p>
+  <p>
+    <a class="btn" href="{% url 'accounts:profile' %}">Profile</a>
+    <a class="btn ghost" href="{% url 'core:home' %}">Home</a>
+  </p>
+</section>
+{% endblock %}

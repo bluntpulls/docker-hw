@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Home · AuthDemo{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>Django auth stack</h1>
+  <p>Custom user model, groups &amp; permissions, logging and profiling tools.</p>
+  {% if user.is_authenticated %}
+    <p class="muted">Signed in as <strong>{{ user.short_name }}</strong> ({{ user.email }})</p>
+  {% else %}
+    <p>
+      <a class="btn" href="{% url 'accounts:register' %}">Create account</a>
+      <a class="btn ghost" href="{% url 'accounts:login' %}">Sign in</a>
+    </p>
+  {% endif %}
+</section>
+{% endblock %}
